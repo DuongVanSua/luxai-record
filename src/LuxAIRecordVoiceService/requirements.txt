@@ -1,0 +1,5 @@
+﻿# LuxAI Record Voice Backend (Python + Flask)
+# STT: faster-whisper (local), khÃ´ng cáº§n API key
+flask>=3.0.0
+flask-cors>=4.0.0
+faster-whisper>=1.0.0

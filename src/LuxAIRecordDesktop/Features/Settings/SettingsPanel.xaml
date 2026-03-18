@@ -1,0 +1,122 @@
+﻿<UserControl x:Class="LuxAI.Record.Desktop.Features.Settings.SettingsPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Cài đặt LuxAI Record"
+                   FontSize="18"
+                   FontWeight="Bold"
+                   Foreground="{StaticResource Accent}"
+                   Margin="0,0,0,20" />
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,4,0">
+            <StackPanel>
+                <TextBlock Text="Chung" FontWeight="Bold" Foreground="{StaticResource TextDim}" FontSize="12" Margin="0,0,0,8" />
+                <CheckBox x:Name="chkRunAtStartup" Content="Khởi động cùng Windows" Foreground="{StaticResource TextBrush}" Margin="0,0,0,20" />
+
+                <TextBlock Text="Microphone" FontWeight="Bold" Foreground="{StaticResource TextDim}" FontSize="12" Margin="0,0,0,8" />
+                <ComboBox x:Name="cboMic"
+                          Style="{StaticResource DarkComboBoxStyle}"
+                          DisplayMemberPath="DisplayName"
+                          MinHeight="28"
+                          Margin="0,0,0,20">
+                    <ComboBox.ItemContainerStyle>
+                        <Style TargetType="ComboBoxItem">
+                            <Setter Property="Background" Value="{StaticResource BgCard}" />
+                            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+                            <Setter Property="Padding" Value="8,6" />
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Foreground" Value="{StaticResource Accent}" />
+                                    <Setter Property="Background" Value="{StaticResource BgPanel}" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ComboBox.ItemContainerStyle>
+                </ComboBox>
+
+                <TextBlock Text="Thư mục lưu bản ghi âm" FontWeight="Bold" Foreground="{StaticResource TextDim}" FontSize="12" Margin="0,0,0,8" />
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="txtRecordingsDir"
+                             IsReadOnly="True"
+                             Padding="8,6"
+                             Margin="0,0,8,0"
+                             Background="{StaticResource BgCard}"
+                             Foreground="{StaticResource TextBrush}"
+                             BorderBrush="{StaticResource BorderDark}" />
+                    <Button x:Name="btnBrowseRecordings"
+                            Grid.Column="1"
+                            Content="Chọn thư mục..."
+                            Style="{StaticResource BtnGhost}"
+                            Padding="12,6"
+                            Click="BtnBrowseRecordings_Click" />
+                </Grid>
+
+                <TextBlock Text="Voice backend" FontWeight="Bold" Foreground="{StaticResource TextDim}" FontSize="12" Margin="0,0,0,8" />
+                <TextBox x:Name="txtPythonUrl"
+                         Padding="8,6"
+                         Margin="0,0,0,6"
+                         Background="{StaticResource BgCard}"
+                         Foreground="{StaticResource TextBrush}"
+                         BorderBrush="{StaticResource BorderDark}" />
+                <CheckBox x:Name="chkAutoStartPython"
+                          Content="Tự động khởi động backend khi mở app"
+                          Foreground="{StaticResource TextBrush}"
+                          Margin="0,0,0,8" />
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="txtPythonWorkingDir"
+                             IsReadOnly="True"
+                             Padding="8,6"
+                             Margin="0,0,8,0"
+                             Background="{StaticResource BgCard}"
+                             Foreground="{StaticResource TextBrush}"
+                             BorderBrush="{StaticResource BorderDark}" />
+                    <Button x:Name="btnBrowsePython"
+                            Grid.Column="1"
+                            Content="Duyệt..."
+                            Style="{StaticResource BtnGhost}"
+                            Padding="12,6"
+                            Click="BtnBrowsePython_Click" />
+                </Grid>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                    <Button x:Name="btnTestConnection"
+                            Content="Kiểm tra kết nối"
+                            Style="{StaticResource BtnGhost}"
+                            Padding="12,6"
+                            Click="BtnTestConnection_Click" />
+                    <TextBlock x:Name="txtConnectionResult"
+                               VerticalAlignment="Center"
+                               Margin="12,0,0,0"
+                               Foreground="{StaticResource TextDim}"
+                               FontSize="12" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Đóng" Width="90" Style="{StaticResource BtnGhost}" Padding="12,8" Click="BtnClose_Click" />
+            <Button Content="Lưu"
+                    Width="90"
+                    Style="{StaticResource BtnAccent}"
+                    Padding="12,8"
+                    Margin="8,0,0,0"
+                    Click="BtnSave_Click"
+                    IsDefault="True" />
+        </StackPanel>
+    </Grid>
+</UserControl>

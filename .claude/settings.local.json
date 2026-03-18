@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet build:*)",
+      "Bash(powershell -NoProfile -ExecutionPolicy Bypass -File \".\\\\installer\\\\publish-for-installer.ps1\")",
+      "Bash(powershell -NoProfile -Command \"& ''C:\\\\Program Files \\(x86\\)\\\\Inno Setup 6\\\\ISCC.exe'' ''d:\\\\LuxAI\\\\Doc\\\\LuxAI\\\\installer\\\\LuxAI.iss''\")",
+      "Bash(powershell -NoProfile -Command \"Get-ChildItem ''C:\\\\Program Files \\(x86\\)\\\\Inno Setup*'' -ErrorAction SilentlyContinue; Get-ChildItem ''C:\\\\Program Files\\\\Inno Setup*'' -ErrorAction SilentlyContinue; where.exe ISCC 2>&1\")",
+      "Bash(powershell -NoProfile -Command \"Get-ChildItem ''C:\\\\'' -Filter ''ISCC.exe'' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 3 FullName\")",
+      "Bash(powershell -NoProfile -Command \"Get-ItemProperty ''HKLM:\\\\SOFTWARE\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Uninstall\\\\*'' | Where-Object DisplayName -like ''*Inno*'' | Select-Object DisplayName,InstallLocation\")",
+      "Bash(powershell -NoProfile -Command \"Get-ItemProperty ''HKLM:\\\\SOFTWARE\\\\WOW6432Node\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Uninstall\\\\*'' | Where-Object DisplayName -like ''*Inno*'' | Select-Object DisplayName,InstallLocation\")",
+      "Bash(powershell -NoProfile -Command \"Get-ChildItem ''C:\\\\Users\\\\suadu\\\\AppData\\\\Local'' -Filter ''ISCC.exe'' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 3 FullName\")",
+      "Bash(powershell -NoProfile -Command \"& ''C:\\\\Users\\\\suadu\\\\AppData\\\\Local\\\\Programs\\\\Inno Setup 6\\\\ISCC.exe'' ''d:\\\\LuxAI\\\\Doc\\\\LuxAI\\\\installer\\\\LuxAI.iss''\")"
+    ]
+  }
+}

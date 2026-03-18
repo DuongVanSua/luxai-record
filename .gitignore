@@ -1,0 +1,50 @@
+﻿# LuxAI Record - .gitignore
+
+# Build / IDE
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+*.log
+[Dd]ebug/
+[Rr]elease/
+.dotnet/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+.eggs/
+
+# Models / runtime (large files)
+models/
+*.pt
+*.onnx
+Recordings/
+
+# Config / secrets
+config/local.*
+.env
+*.env.local
+src/LuxAI.Record.VoiceService/set-local-env.bat
+src/LuxAI.Record.VoiceService/set-local-env.ps1
+
+# Installer build artifacts
+installer/publish/
+installer/output/
+installer/python-dist/
+installer/pyinstaller-build/
+
+# OS
+Thumbs.db
+.DS_Store

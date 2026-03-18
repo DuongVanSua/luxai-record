@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -NoProfile -Command \"Test-Path ''d:\\\\LuxAI\\\\Doc\\\\LuxAI\\\\installer\\\\output\\\\LuxAI-Setup-1.0.1.exe''\")",
+      "Bash(powershell -NoProfile -Command \"\\(Get-Item ''d:\\\\LuxAI\\\\Doc\\\\LuxAI\\\\installer\\\\output\\\\LuxAI-Setup-1.0.1.exe''\\).Length / 1MB\")"
+    ]
+  }
+}
